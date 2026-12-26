@@ -890,7 +890,7 @@ class TestLiteLLMProvider(unittest.TestCase):
         self.assertEqual(bullmodel.model_docs_url, "https://www.bullmodel.com/models")
         scenepond = get_llm_provider("scenepond")
         self.assertEqual(scenepond.default_model, "deepseek-flash")
-        self.assertEqual(scenepond.default_base_url, "https://api.scenepond.ai/v1")
+        self.assertEqual(scenepond.default_base_url, "https://open.scenepond.ai/v1")
         self.assertEqual(scenepond.adapter, "openai_compatible")
         self.assertTrue(scenepond.requires_api_key)
         self.assertEqual(scenepond.api_key_url, "https://open.scenepond.ai/keys")
@@ -914,6 +914,13 @@ class TestLiteLLMProvider(unittest.TestCase):
         self.assertEqual(rapid_mlx.adapter, "openai_compatible")
         self.assertFalse(rapid_mlx.requires_api_key)
         self.assertTrue(rapid_mlx.requires_model_name)
+        xindu = get_llm_provider("xindu")
+        self.assertEqual(xindu.default_model, "gpt-5.4-mini")
+        self.assertEqual(xindu.default_base_url, "https://xindu.xyz/v1")
+        self.assertEqual(xindu.adapter, "openai_compatible")
+        self.assertTrue(xindu.requires_api_key)
+        self.assertEqual(xindu.api_key_url, "https://xindu.xyz")
+        self.assertEqual(xindu.model_docs_url, "https://xindu.xyz")
         pollinations = get_llm_provider("pollinations")
         self.assertEqual(pollinations.default_model, "openai-fast")
         self.assertEqual(
@@ -947,7 +954,7 @@ class TestLiteLLMProvider(unittest.TestCase):
         self.assertIn(DEFAULT_LLM_PROVIDER_ID, LLM_PROVIDERS)
 
     def test_provider_registry_preserves_product_group_order(self):
-        """下拉顺序按推荐、原厂、聚合平台、本地部署和其它服务排列。"""
+        """下拉顺序按推荐、常用 API、聚合平台、本地部署和其它服务排列。"""
         self.assertEqual(
             [provider.provider_id for provider in LLM_PROVIDER_REGISTRY],
             [
@@ -959,24 +966,25 @@ class TestLiteLLMProvider(unittest.TestCase):
                 "anthropic",
                 "gemini",
                 "shengsuanyun",
+                "volcengine",
+                "apimart",
+                "modelgo",
+                "modelflare",
+                "jalapeno",
+                "hiapi",
+                "hotapi",
+                "88api",
+                "a6api",
                 "muse_spark",
                 "deepseek",
                 "qwen",
                 "azure",
-                "volcengine",
                 "grok",
                 "minimax",
                 "mimo",
-                "hiapi",
-                "88api",
-                "a6api",
                 "apixo",
                 "apinebula",
-                "jalapeno",
-                "modelflare",
-                "modelgo",
                 "infistar",
-                "apimart",
                 "cloudflare",
                 "modelscope",
                 "aihubmix",
@@ -1018,6 +1026,7 @@ class TestLiteLLMProvider(unittest.TestCase):
                 "bullmodel",
                 "scenepond",
                 "haryai",
+                "xindu",
                 "ollama",
                 "rapid_mlx",
                 "claude_code",
@@ -1748,7 +1757,7 @@ class TestLiteLLMProvider(unittest.TestCase):
 
         openai_client.assert_called_once_with(
             api_key="scenepond-test-key",
-            base_url="https://api.scenepond.ai/v1",
+            base_url="https://open.scenepond.ai/v1",
         )
         self.assertEqual(
             fake_completions.kwargs,
